@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aizaz Portfolio</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: #333; color: #fff; padding: 10px; display: flex; align-items: center; }
+    header h1 { margin: 0; font-size: 22px; }
+    nav { margin-left: auto; }
+    nav a {
+      color: white; margin: 0 10px; text-decoration: none;
+      padding: 5px; transition: all 0.3s;
+    }
+    nav a:hover { font-weight: bold; text-decoration: underline; }
+    section { padding: 30px; }
+    h2 { color: #333; }
+    .skills, .projects, .recommendations { display: flex; gap: 20px; flex-wrap: wrap; }
+    .card {
+      border: 1px solid #ccc; border-radius: 5px; padding: 15px;
+      width: 250px; background: #f9f9f9;
+    }
+    .popup {
+      display: none; position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); background: #333; color: #fff;
+      padding: 20px; border-radius: 8px;
+    }
+    .home-icon {
+      font-size: 22px; margin-right: 15px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Home Icon + Name -->
+  <header>
+    <span class="home-icon">🏠</span>
+    <h1>Aizaz Tariq Bashir</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Project details</a>
+      <a href="#skills">Skills</a>
+      <a href="#recommendations">Recommendations</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <img src="./aizaz.png.png" alt="Profile" style="border-radius:50%">
+    <p>Hello! I am Aizaz, a passionate developer who enjoys creating
+       interactive web applications and learning new technologies. 
+       This portfolio showcases my skills and projects.</p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card">💻 HTML</div>
+      <div class="card">🎨 CSS</div>
+      <div class="card">⚙️ JavaScript</div>
+      <div class="card">🌐 Node.js</div>
+      <div class="card">🗄️ MongoDB</div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Project Details</h2>
+    <div class="projects">
+      <div class="card"><b>Chat App</b><br>A real-time chat application built with Node.js and Socket.io.</div>
+      <div class="card"><b>Portfolio Website</b><br>Responsive personal portfolio showcasing my work.</div>
+      <div class="card"><b>Weather Dashboard</b><br>App that fetches weather data using APIs.</div>
+    </div>
+  </section>
+
+  <!-- Recommendations Section -->
+  <section id="recommendations">
+    <h2>Recommendations</h2>
+    <div class="recommendations" id="rec-list">
+      <div class="card">“Aizaz is a fast learner and team player.”</div>
+      <div class="card">“Great problem-solving and coding skills.”</div>
+      <div class="card">“Delivers projects on time with quality.”</div>
+    </div>
+
+    <!-- Add New Recommendation -->
+    <h3>Leave a Recommendation</h3>
+    <textarea id="newRec" rows="3" cols="50" placeholder="Write something..."></textarea><br>
+    <button onclick="addRecommendation()">Submit</button>
+  </section>
+
+  <!-- Popup -->
+  <div id="popup" class="popup">
+    Thank you for leaving a recommendation!
+  </div>
+
+  <script>
+    function addRecommendation() {
+      const text = document.getElementById("newRec").value;
+      if (text.trim() !== "") {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerText = text;
+        document.getElementById("rec-list").appendChild(div);
+        document.getElementById("newRec").value = "";
+        showPopup();
+      }
+    }
+
+    function showPopup() {
+      const popup = document.getElementById("popup");
+      popup.style.display = "block";
+      setTimeout(() => popup.style.display = "none", 3000);
+    }
+  </script>
+</body>
+</html>
